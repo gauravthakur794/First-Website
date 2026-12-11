@@ -1,47 +1,181 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shikha Enterprises — Websites & Apps for Small Businesses in Punjab</title>
+<meta name="description" content="Shikha Enterprises, Amritsar. Websites from ₹25,000, booking websites, custom apps, Cloud & DevOps and WhatsApp AI helpers for small businesses in Punjab, Himachal, Pune and Chandigarh.">
+<meta property="og:title" content="Shikha Enterprises — Your Business, Online">
+<meta property="og:description" content="Websites, booking systems and apps for small businesses. Chat on WhatsApp to start.">
+<meta property="og:type" content="website">
 <style>
-  body {
-    font-family: Arial, sans-serif;
-    background: #0f172a;
-    color: white;
-    text-align: center;
-    padding-top: 120px;
-  }
-  h1 {
-    font-size: 48px;
-    color: #facc15;
-  }
-  p {
-    font-size: 20px;
-    color: #cbd5e1;
-  }
- h2 {
-  color: #facc15;
-  margin-top: 60px;
-}
-.card {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  padding: 18px;
-  margin: 14px auto;
-  max-width: 520px;
-} 
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#fff;line-height:1.6;overflow-x:hidden}
+  a{text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1e293b}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+  .logo{font-size:22px;font-weight:800;color:#facc15}
+  .logo span{color:#fff}
+  .nav-cta{background:#22c55e;color:#fff;padding:10px 20px;border-radius:30px;font-weight:700}
+  /* HERO */
+  .hero{text-align:center;padding:90px 20px 70px;background:radial-gradient(ellipse at top,#1e3a5f 0%,#0f172a 65%)}
+  .badge{display:inline-block;background:#1e293b;border:1px solid #facc15;color:#facc15;padding:6px 16px;border-radius:30px;font-size:14px;margin-bottom:22px}
+  h1{font-size:clamp(36px,7vw,64px);line-height:1.1;margin-bottom:18px}
+  h1 .gold{color:#facc15}
+  .hero p{font-size:clamp(17px,2.5vw,21px);color:#cbd5e1;max-width:720px;margin:0 auto 32px}
+  .btn{display:inline-block;padding:16px 34px;border-radius:40px;font-size:18px;font-weight:700;transition:transform .2s}
+  .btn:hover{transform:translateY(-3px)}
+  .btn-green{background:#22c55e;color:#fff;box-shadow:0 10px 30px rgba(34,197,94,.35)}
+  .btn-gold{background:#facc15;color:#0f172a;margin-left:10px}
+  .trust{margin-top:36px;color:#94a3b8;font-size:15px}
+  .trust b{color:#fff}
+  /* SECTIONS */
+  section{padding:70px 0}
+  h2{font-size:clamp(28px,4vw,40px);color:#facc15;text-align:center;margin-bottom:12px}
+  .sub{text-align:center;color:#cbd5e1;max-width:680px;margin:0 auto 44px;font-size:17px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:20px;padding:28px;transition:transform .25s,border-color .25s}
+  .card:hover{transform:translateY(-6px);border-color:#facc15}
+  .icon{font-size:38px;margin-bottom:14px}
+  .card h3{font-size:21px;margin-bottom:8px}
+  .card p{color:#cbd5e1;font-size:15.5px;margin-bottom:16px}
+  .price{font-size:24px;font-weight:800;color:#facc15}
+  .price small{font-size:14px;color:#94a3b8;font-weight:400}
+  /* OFFER */
+  .offer{background:linear-gradient(135deg,#facc15,#f59e0b);color:#0f172a;border-radius:24px;padding:40px;text-align:center}
+  .offer h2{color:#0f172a}
+  .offer p{font-size:18px;font-weight:600}
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;text-align:center}
+  .step{background:#1e293b;border-radius:20px;padding:28px 20px;border:1px solid #334155}
+  .num{width:52px;height:52px;line-height:52px;border-radius:50%;background:#facc15;color:#0f172a;font-size:24px;font-weight:800;margin:0 auto 14px}
+  .step p{color:#cbd5e1;font-size:15px}
+  /* FORM */
+  .form-box{background:#1e293b;border:1px solid #334155;border-radius:24px;padding:36px;max-width:620px;margin:0 auto}
+  label{display:block;margin:16px 0 6px;font-weight:700}
+  input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px}
+  button{width:100%;margin-top:24px;padding:16px;border:none;border-radius:40px;background:#22c55e;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+  /* FAQ */
+  details{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px 22px;margin-bottom:12px}
+  summary{font-weight:700;cursor:pointer;font-size:17px}
+  details p{color:#cbd5e1;margin-top:10px}
+  footer{text-align:center;padding:44px 20px;color:#94a3b8;border-top:1px solid #1e293b}
+  footer .logo{margin-bottom:8px}
+  /* FLOATING WHATSAPP */
+  .float-wa{position:fixed;right:20px;bottom:20px;z-index:60;background:#22c55e;color:#fff;width:62px;height:62px;line-height:62px;text-align:center;font-size:30px;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  /* SCROLL ANIMATION */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+  .reveal.visible{opacity:1;transform:none}
+  @media(max-width:600px){.btn-gold{margin-left:0;margin-top:12px}.hero{padding-top:60px}}
 </style>
-  <title>Shikha Enterprises</title>
 </head>
-<body><h1>Shikha Enterprises</h1>
-<p>Websites for small businesses in Punjab. Built by Gaurav.</p><br>
-<a href="https://wa.me/919780178038" style="background:#22c55e; color:white; padding:14px 28px; border-radius:30px; text-decoration:none; font-size:18px;">Chat on WhatsApp</a>
-<h2>Our Services</h2>
-<p class="card">Website from ₹25,000</p>
-<p class="card">Booking Website from ₹45,000</p>
-<p class="card">Custom App / Dashboard from ₹1,00,000</p>
-<p class="card">Cloud & DevOps from ₹15,000</p>
-<p class="card">WhatsApp / AI Helper from ₹20,000</p>
-<p class="card">Support from ₹5,000/month</p>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">Shikha <span>Enterprises</span></div>
+  <a class="nav-cta" href="https://wa.me/919780178038?text=Hi%20Shikha%20Enterprises%2C%20I%20want%20a%20website%20for%20my%20business">WhatsApp Us</a>
+</div></nav>
+
+<header class="hero">
+  <div class="badge">🚀 Launching 14 January 2027 · Amritsar, Punjab</div>
+  <h1>Your Business Deserves<br>to Be <span class="gold">Online.</span></h1>
+  <p>Websites, booking systems and apps for small businesses in Punjab, Himachal, Pune &amp; Chandigarh — built by Gaurav, supported like family.</p>
+  <a class="btn btn-green" href="https://wa.me/919780178038?text=Hi%20Shikha%20Enterprises%2C%20I%20want%20a%20website%20for%20my%20business">💬 Chat on WhatsApp</a>
+  <a class="btn btn-gold" href="#services">See Services &amp; Prices</a>
+  <div class="trust"><b>First 3 paid projects:</b> 1 year FREE maintenance &nbsp;·&nbsp; <b>Cloud &amp; DevOps:</b> lifetime support</div>
+</header>
+
+<section id="services"><div class="wrap reveal">
+  <h2>Our Services</h2>
+  <p class="sub">Clear prices. No hidden charges. Everything works on mobile — because your customers are on mobile.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🌐</div><h3>Business Website</h3><p>Your shop, salon, clinic or restaurant online — services, photos, location, WhatsApp button. Customers find you on Google.</p><div class="price">₹25,000 <small>from</small></div></div>
+    <div class="card"><div class="icon">📅</div><h3>Booking Website</h3><p>Customers book appointments themselves, 24×7. Perfect for salons, clinics, studios and consultants. No more missed calls.</p><div class="price">₹45,000 <small>from</small></div></div>
+    <div class="card"><div class="icon">📱</div><h3>Custom App / Dashboard</h3><p>Order tracking, staff dashboard, customer records — software built exactly for how your business runs.</p><div class="price">₹1,00,000 <small>from</small></div></div>
+    <div class="card"><div class="icon">☁️</div><h3>Cloud &amp; DevOps</h3><p>12+ years of AWS &amp; Kubernetes experience from Germany. Your website fast, secure, never down.</p><div class="price">₹15,000 <small>from</small></div></div>
+    <div class="card"><div class="icon">🤖</div><h3>WhatsApp / AI Helper</h3><p>Auto-replies, order updates and customer answers on WhatsApp — even while you sleep.</p><div class="price">₹20,000 <small>from</small></div></div>
+    <div class="card"><div class="icon">🛡️</div><h3>Support &amp; Maintenance</h3><p>Updates, backups, security, small changes — handled for you every month. You run your business, we run your website.</p><div class="price">₹5,000<small>/month from</small></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <div class="offer">
+    <h2>🎁 Launch Offer</h2>
+    <p>First 3 paid projects get 1 YEAR free maintenance.<br>Cloud &amp; DevOps clients get LIFETIME support.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>How It Works</h2>
+  <p class="sub">From first message to live website — simple, in your language.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>WhatsApp Us</h3><p>Tell us about your business. Free advice, no pressure.</p></div>
+    <div class="step"><div class="num">2</div><h3>See Your Design</h3><p>We show you a demo of your website before you commit.</p></div>
+    <div class="step"><div class="num">3</div><h3>We Build &amp; Test</h3><p>Tested on Android &amp; iPhone. Fast, secure, no downtime.</p></div>
+    <div class="step"><div class="num">4</div><h3>You Go Live</h3><p>Share your link on WhatsApp, Instagram, Google. Customers start coming.</p></div>
+  </div>
+</div></section>
+
+<section id="enquiry"><div class="wrap reveal">
+  <h2>Start Your Project</h2>
+  <p class="sub">Fill this in — it opens WhatsApp with your message ready. We reply personally.</p>
+  <div class="form-box">
+    <label for="name">Your Name</label>
+    <input id="name" type="text" placeholder="e.g. Rohit Sabharwal">
+    <label for="business">Business Name &amp; City</label>
+    <input id="business" type="text" placeholder="e.g. Quality Printings, Amritsar">
+    <label for="service">What do you need?</label>
+    <select id="service">
+      <option>Business Website — from ₹25,000</option>
+      <option>Booking Website — from ₹45,000</option>
+      <option>Custom App / Dashboard — from ₹1,00,000</option>
+      <option>Cloud &amp; DevOps — from ₹15,000</option>
+      <option>WhatsApp / AI Helper — from ₹20,000</option>
+      <option>Support — from ₹5,000/month</option>
+      <option>Not sure — need advice</option>
+    </select>
+    <label for="msg">Anything else?</label>
+    <textarea id="msg" rows="3" placeholder="Tell us about your business..."></textarea>
+    <button onclick="sendWhatsApp()">💬 Send on WhatsApp</button>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <h2>Questions? Answered.</h2>
+  <p class="sub">Honest answers, no sales talk.</p>
+  <details><summary>Do I need technical knowledge?</summary><p>No. You send photos and details on WhatsApp, we build everything. We also teach you the simple parts.</p></details>
+  <details><summary>Will it work on mobile?</summary><p>Yes — designed mobile-first, tested on Android and iPhone. Most of your customers will open it on their phone.</p></details>
+  <details><summary>How long does it take?</summary><p>A business website typically takes 1–2 weeks after we receive your content. Booking sites and apps take longer — we give you a date before starting.</p></details>
+  <details><summary>What if something breaks?</summary><p>Message us on WhatsApp. Support plans include updates, backups and fixes. Launch clients get 1 year maintenance free.</p></details>
+  <details><summary>Where are you based?</summary><p>Amritsar, Punjab — serving Punjab, Himachal Pradesh, Pune and Chandigarh remotely.</p></details>
+</div></section>
+
+<footer>
+  <div class="logo">Shikha <span>Enterprises</span></div>
+  <p>Websites &amp; apps for small businesses · Amritsar, Punjab</p>
+  <p>© 2026 Shikha Enterprises · Built by Gaurav</p>
+</footer>
+
+<a class="float-wa" href="https://wa.me/919780178038?text=Hi%20Shikha%20Enterprises" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+  // FORM -> WHATSAPP: reads the form, builds a message, opens WhatsApp with it pre-filled.
+  function sendWhatsApp(){
+    var name = document.getElementById('name').value;
+    var business = document.getElementById('business').value;
+    var service = document.getElementById('service').value;
+    var msg = document.getElementById('msg').value;
+    var text = 'Hi Shikha Enterprises! I am ' + name + ' (' + business + '). I need: ' + service + '. ' + msg;
+    window.open('https://wa.me/919780178038?text=' + encodeURIComponent(text), '_blank');
+  }
+  // SCROLL ANIMATION: sections fade in when they enter the screen.
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); } });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+</script>
 </body>
 </html>
-  
