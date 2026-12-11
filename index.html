@@ -70,6 +70,21 @@
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
   .reveal.visible{opacity:1;transform:none}
   @media(max-width:600px){.btn-gold{margin-left:0;margin-top:12px}.hero{padding-top:60px}}
+
+  /* V3 INTERACTIVE */
+  .builder{background:linear-gradient(160deg,#1e293b,#0f172a);border:2px solid #facc15;border-radius:28px;padding:36px;box-shadow:0 30px 80px rgba(250,204,21,.12)}
+  .builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  .phone{background:#fff;color:#0f172a;border-radius:36px;padding:14px;max-width:320px;margin:0 auto;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:rotate(-2deg)}
+  .phone-screen{background:linear-gradient(170deg,#0f172a,#1e3a5f);color:#fff;border-radius:26px;padding:28px 20px;text-align:center;min-height:430px}
+  .phone-screen .biz{font-size:28px;font-weight:800;color:#facc15;line-height:1.2;word-break:break-word}
+  .phone-screen .tag{color:#cbd5e1;margin:12px 0 20px}
+  .phone-screen .mini{background:rgba(255,255,255,.1);border-radius:14px;padding:12px;margin:10px 0;font-size:14px}
+  .countdown{display:flex;gap:12px;justify-content:center;margin:26px 0 6px;flex-wrap:wrap}
+  .cd{background:#1e293b;border:1px solid #facc15;border-radius:16px;padding:12px 18px;min-width:82px}
+  .cd b{font-size:30px;color:#facc15;display:block;line-height:1}
+  .cd span{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px}
+  .calc-result{background:#0f172a;border:1px dashed #22c55e;border-radius:16px;padding:18px;margin-top:18px;font-size:17px}
+  @media(max-width:760px){.builder-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -85,9 +100,43 @@
   <p>Websites, booking systems and apps for small businesses in Punjab, Himachal, Pune &amp; Chandigarh — built by Gaurav, supported like family.</p>
   <a class="btn btn-green" href="https://wa.me/919780178038?text=Hi%20Shikha%20Enterprises%2C%20I%20want%20a%20website%20for%20my%20business">💬 Chat on WhatsApp</a>
   <a class="btn btn-gold" href="#services">See Services &amp; Prices</a>
-  <div class="trust"><b>First 3 paid projects:</b> 1 year FREE maintenance &nbsp;·&nbsp; <b>Cloud &amp; DevOps:</b> lifetime support</div>
+  <div class="countdown" id="countdown"></div><div class="trust"><b>First 3 paid projects:</b> 1 year FREE maintenance &nbsp;·&nbsp; <b>Cloud &amp; DevOps:</b> lifetime support</div>
 </header>
 
+
+<section id="preview"><div class="wrap reveal">
+  <h2>✨ See YOUR Business Online — Right Now</h2>
+  <p class="sub">Type your business name. Watch your website appear instantly. This is what your customers will see.</p>
+  <div class="builder"><div class="builder-grid">
+    <div>
+      <label for="bizName">Your Business Name</label>
+      <input id="bizName" type="text" placeholder="e.g. Mohit Hair Lab" oninput="updatePreview()">
+      <label for="bizType">Business Type</label>
+      <select id="bizType" onchange="updatePreview()">
+        <option value="Salon & Beauty">💇 Salon / Beauty</option>
+        <option value="Clinic & Healthcare">🏥 Clinic / Doctor</option>
+        <option value="Restaurant & Cafe">🍽️ Restaurant / Cafe</option>
+        <option value="Printing & Design">🖨️ Printing Shop</option>
+        <option value="Coaching & Education">🎓 Coaching / Institute</option>
+        <option value="Shop & Retail">🛍️ Shop / Retail</option>
+      </select>
+      <label for="bizCity">City</label>
+      <input id="bizCity" type="text" placeholder="e.g. Amritsar" oninput="updatePreview()">
+      <button onclick="claimPreview()">🚀 I Want This Website — WhatsApp</button>
+      <div class="calc-result" id="roi">💡 A website from ₹25,000 needs just <b>1 extra customer a week</b> to pay for itself in months. Booking sites save missed calls every single day.</div>
+    </div>
+    <div class="phone"><div class="phone-screen">
+      <div style="font-size:40px" id="pvIcon">💇</div>
+      <div class="biz" id="pvName">Your Business</div>
+      <div class="tag" id="pvTag">Salon & Beauty · Amritsar</div>
+      <div class="mini">⭐ Services & Prices</div>
+      <div class="mini">📅 Book Appointment Online</div>
+      <div class="mini">📍 Location & Directions</div>
+      <div style="background:#22c55e;border-radius:30px;padding:13px;font-weight:800;margin-top:18px">💬 Chat on WhatsApp</div>
+      <div style="color:#94a3b8;font-size:12px;margin-top:14px">Built by Shikha Enterprises</div>
+    </div></div>
+  </div></div>
+</div></section>
 <section id="services"><div class="wrap reveal">
   <h2>Our Services</h2>
   <p class="sub">Clear prices. No hidden charges. Everything works on mobile — because your customers are on mobile.</p>
@@ -176,6 +225,33 @@
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); } });
   }, {threshold: 0.12});
   document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+  // LIVE PREVIEW BUILDER
+  var icons={'Salon & Beauty':'💇','Clinic & Healthcare':'🏥','Restaurant & Cafe':'🍽️','Printing & Design':'🖨️','Coaching & Education':'🎓','Shop & Retail':'🛍️'};
+  function updatePreview(){
+    var n=document.getElementById('bizName').value||'Your Business';
+    var t=document.getElementById('bizType').value;
+    var c=document.getElementById('bizCity').value||'Amritsar';
+    document.getElementById('pvName').textContent=n;
+    document.getElementById('pvTag').textContent=t+' · '+c;
+    document.getElementById('pvIcon').textContent=icons[t]||'🌐';
+  }
+  function claimPreview(){
+    var n=document.getElementById('bizName').value||'my business';
+    var t=document.getElementById('bizType').value;
+    var c=document.getElementById('bizCity').value||'';
+    var text='Hi Shikha Enterprises! I saw the live preview for '+n+' ('+t+', '+c+'). I want this website. Please tell me next steps.';
+    window.open('https://wa.me/919780178038?text='+encodeURIComponent(text),'_blank');
+  }
+  // LAUNCH COUNTDOWN to 14 Jan 2027
+  function tick(){
+    var target=new Date('2027-01-14T10:00:00+05:30'); var now=new Date(); var d=target-now;
+    if(d<0){document.getElementById('countdown').innerHTML='<div class="cd"><b>🚀</b><span>We are live</span></div>';return;}
+    var days=Math.floor(d/86400000),hrs=Math.floor(d/3600000)%24,min=Math.floor(d/60000)%60,sec=Math.floor(d/1000)%60;
+    document.getElementById('countdown').innerHTML=
+      '<div class="cd"><b>'+days+'</b><span>Days</span></div><div class="cd"><b>'+hrs+'</b><span>Hours</span></div><div class="cd"><b>'+min+'</b><span>Minutes</span></div><div class="cd"><b>'+sec+'</b><span>Seconds</span></div>';
+  }
+  tick(); setInterval(tick,1000);
 </script>
 </body>
 </html>
