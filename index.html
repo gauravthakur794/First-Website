@@ -100,10 +100,21 @@ details{padding:20px 24px;margin-bottom:12px}summary{font-weight:800;cursor:poin
 footer{text-align:center;padding:54px 20px;color:#94a3b8;border-top:1px solid rgba(255,255,255,.09)}
 .float-wa{position:fixed;right:20px;bottom:20px;z-index:70;background:#22c55e;width:66px;height:66px;line-height:66px;text-align:center;font-size:31px;border-radius:50%;box-shadow:0 18px 44px rgba(0,0,0,.55);animation:pulse 2.2s infinite}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+
+#bg3d{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
+.aurora{opacity:.45}
+.orb{position:fixed;border-radius:50%;z-index:-1;pointer-events:none;filter:blur(2px);box-shadow:inset -18px -18px 40px rgba(0,0,0,.55),inset 12px 12px 30px rgba(255,255,255,.35),0 30px 80px rgba(0,0,0,.5);animation:float3d 9s ease-in-out infinite}
+.orb1{width:170px;height:170px;right:6%;top:16%;background:radial-gradient(circle at 30% 25%,#fff7cc,#facc15 35%,#b45309 75%,#451a03)}
+.orb2{width:110px;height:110px;left:4%;top:58%;background:radial-gradient(circle at 30% 25%,#e0e7ff,#818cf8 40%,#312e81 80%);animation-delay:-3s}
+.orb3{width:70px;height:70px;right:18%;bottom:12%;background:radial-gradient(circle at 30% 25%,#fce7f3,#f472b6 45%,#831843 85%);animation-delay:-6s}
+@keyframes float3d{0%,100%{transform:translateY(0) rotateX(0) rotateY(0)}50%{transform:translateY(-34px) rotateX(18deg) rotateY(24deg)}}
+.hero{perspective:1200px} h1{transform-style:preserve-3d;text-shadow:0 18px 50px rgba(0,0,0,.55)}
+.card,.glass,.cd{transform-style:preserve-3d}
+@media(max-width:700px){.orb1{width:100px;height:100px}.orb2{width:70px;height:70px}}
 </style>
 </head>
 <body>
-<div class="aurora"></div><div class="grain"></div>
+<canvas id="bg3d"></canvas><div class="aurora"></div><div class="grain"></div><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
 <nav><div class="wrap">
 <div class="logo"><em>Shikha</em> Enterprises</div>
 <div class="nav-links"><a href="#preview">Live Preview</a><a href="#services">Services</a><a href="#work">Work</a><a href="#faq">FAQ</a></div>
@@ -229,7 +240,7 @@ SALONS <b>✦</b> CLINICS <b>✦</b> CAFES <b>✦</b> PRINTERS <b>✦</b> COACHI
 <footer>
 <div class="logo"><em>Shikha</em> Enterprises</div>
 <p style="margin-top:10px">Punjab's businesses, reimagined online · Amritsar</p>
-<p>© 2026 Shikha Enterprises · Built by Gaurav</p>
+<p>© 2026 Shikha Enterprises · Amritsar, Punjab</p>
 </footer>
 <a class="float-wa" href="https://wa.me/919780178038?text=Hi%20Shikha%20Enterprises" aria-label="WhatsApp">💬</a>
 
@@ -278,6 +289,34 @@ document.querySelectorAll('.card').forEach(function(card){
   card.style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%');
  });
 });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){try{
+var c=document.getElementById('bg3d'),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);cam.position.z=14;
+var r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});r.setSize(innerWidth,innerHeight);r.setPixelRatio(Math.min(devicePixelRatio,2));
+// golden torus knot - hero 3D object
+var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(3.2,.85,220,28),new THREE.MeshStandardMaterial({color:0xf5b301,metalness:.95,roughness:.18,emissive:0x442200}));
+knot.position.set(4.6,1.2,-2);scene.add(knot);
+var ring=new THREE.Mesh(new THREE.TorusGeometry(5.4,.06,16,180),new THREE.MeshBasicMaterial({color:0x818cf8,transparent:true,opacity:.75}));
+ring.position.copy(knot.position);ring.rotation.x=1.1;scene.add(ring);
+var ico=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,0),new THREE.MeshStandardMaterial({color:0x6366f1,metalness:.8,roughness:.25,flatShading:true}));
+ico.position.set(-6,-2.5,-1);scene.add(ico);
+// particle starfield
+var n=900,pos=new Float32Array(n*3);for(var i=0;i<n*3;i++)pos[i]=(Math.random()-.5)*42;
+var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+var stars=new THREE.Points(g,new THREE.PointsMaterial({color:0xfde68a,size:.055,transparent:true,opacity:.9}));scene.add(stars);
+scene.add(new THREE.AmbientLight(0xffffff,.55));
+var l1=new THREE.PointLight(0xfacc15,2.4,40);l1.position.set(8,7,8);scene.add(l1);
+var l2=new THREE.PointLight(0x818cf8,2,40);l2.position.set(-8,-5,7);scene.add(l2);
+var mx=0,my=0;addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+addEventListener('resize',function(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)});
+var t=0;(function anim(){requestAnimationFrame(anim);t+=.008;
+knot.rotation.x=t*.55;knot.rotation.y=t*.8;knot.position.y=1.2+Math.sin(t*1.4)*.35;
+ring.rotation.z=t*.35;ico.rotation.x=t*.7;ico.rotation.y=t;ico.position.y=-2.5+Math.cos(t*1.2)*.3;
+stars.rotation.y=t*.045;cam.position.x=mx*2.2;cam.position.y=-my*1.6;cam.lookAt(0,0,0);r.render(scene,cam)})();
+}catch(e){}})();
 </script>
 </body>
 </html>
