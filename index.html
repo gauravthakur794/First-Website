@@ -147,6 +147,9 @@ input,select,textarea{background:rgba(0,0,0,.6);color:#fff}
 .brandrow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:24px 0}
 .brand{background:#fff;color:#111827;border-radius:18px;padding:16px 22px;font-weight:900;display:flex;gap:10px;align-items:center}
 .brand img{width:34px;height:34px}
+
+.hero{background:url(hero.webp) center/cover no-repeat;border-radius:0 0 40px 40px;box-shadow:inset 0 0 0 2000px rgba(5,0,25,.38)}
+video{width:100%;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -163,12 +166,7 @@ input,select,textarea{background:rgba(0,0,0,.6);color:#fff}
 <p>Websites, booking systems and apps for Punjab's hardest-working businesses — designed like the world's best, priced for home, supported like family.</p>
 <a class="btn btn-green" href="#preview">✨ See My Business Online</a>
 <a class="btn btn-glass" href="#services">Services</a>
-<div class="countdown" id="countdown"></div>
-</header>
 
-<div class="marquee"><div>
-SALONS <b>✦</b> CLINICS <b>✦</b> CAFES <b>✦</b> PRINTERS <b>✦</b> COACHING <b>✦</b> RESTAURANTS <b>✦</b> SHOPS <b>✦</b> STUDIOS <b>✦</b> SALONS <b>✦</b> CLINICS <b>✦</b> CAFES <b>✦</b> PRINTERS <b>✦</b> COACHING <b>✦</b> RESTAURANTS <b>✦</b> SHOPS <b>✦</b> STUDIOS <b>✦</b>&nbsp;
-</div></div>
 
 <section id="preview"><div class="wrap reveal">
 <div class="kicker">Live Preview Builder</div>
@@ -323,13 +321,21 @@ SALONS <b>✦</b> CLINICS <b>✦</b> CAFES <b>✦</b> PRINTERS <b>✦</b> COACHI
 <div class="brandrow">
 <span class="brand"><img src="https://cdn.simpleicons.org/infosys" alt="Infosys">Infosys</span>
 <span class="brand"><img src="https://cdn.simpleicons.org/volkswagen" alt="Volkswagen">Volkswagen</span>
-<span class="brand"><img src="https://cdn.simpleicons.org/mercedes" alt="Daimler / Mercedes-Benz">Daimler</span>
+<span class="brand"><span style="font-size:28px">⭐</span>Daimler</span>
 <span class="brand"><img src="https://cdn.simpleicons.org/tcs" alt="TCS">TCS</span>
 <span class="brand">☁️ AWS</span><span class="brand">⎈ Kubernetes</span>
 </div>
 <p>🏆 EMEA Platinum Club FY27 &nbsp;·&nbsp; 🙏 Gracias Appreciation &nbsp;·&nbsp; 🎓 CKA Kubernetes &nbsp;·&nbsp; 🎓 AWS Solutions Architect &nbsp;·&nbsp; 🎓 ITIL</p>
 <p style="font-size:13px;opacity:.8">Brand names show work experience history, not endorsement.</p>
 </section>
+
+<section class="wrap" style="padding:60px 22px">
+<h2 style="font-size:clamp(32px,5vw,52px)">See our top services in action</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:28px">
+<div><video src="app.mp4" autoplay muted loop playsinline></video><h3>📱 App Building, End to End</h3><p>From idea to booking, orders and happy customers.</p></div>
+<div><video src="marketing.mp4" autoplay muted loop playsinline></video><h3>🌐 Websites &amp; Marketing</h3><p>Google to WhatsApp to walk-in customers.</p></div>
+<div><video src="software.mp4" autoplay muted loop playsinline></video><h3>🧾 Software Building</h3><p>Billing, delivery tracking, full operations.</p></div>
+</div></section>
 <footer>
 <div class="logo"><em>Shikha</em> Enterprises</div>
 <p style="margin-top:10px">Punjab's businesses, reimagined online · Amritsar</p>
@@ -360,9 +366,9 @@ function sendWhatsApp(){
 }
 function tick(){
  var d=new Date('2027-01-14T10:00:00+05:30')-new Date();
- if(d<0){document.getElementById('countdown').innerHTML='<div class="cd"><b>🚀</b><span>Live now</span></div>';return;}
+ if(d<0){document.getElementById('countdown').innerHTML='';return;}
  var days=Math.floor(d/86400000),hrs=Math.floor(d/3600000)%24,min=Math.floor(d/60000)%60,sec=Math.floor(d/1000)%60;
- document.getElementById('countdown').innerHTML='<div class="cd"><b>'+days+'</b><span>Days</span></div><div class="cd"><b>'+hrs+'</b><span>Hours</span></div><div class="cd"><b>'+min+'</b><span>Minutes</span></div><div class="cd"><b>'+sec+'</b><span>Seconds</span></div>';
+ document.getElementById('countdown').innerHTML='';
 }
 tick();setInterval(tick,1000);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
